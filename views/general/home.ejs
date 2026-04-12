@@ -1,0 +1,89 @@
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="eyebrow">Fresh ingredients. Fast cooking. Better eating.</p>
+      <h2>Fresh Meal Kits Delivered to Your Door</h2>
+      <p class="hero-description">
+        Discover chef-inspired meal kits designed for busy schedules, simple home cooking,
+        and delicious everyday dining. FreshFork helps you spend less time planning and more
+        time enjoying your meals.
+      </p>
+
+      <div class="inline-actions">
+        <a href="/mealkits" class="btn">Explore the Menu</a>
+        <a href="/sign-up" class="btn secondary-btn">Get Started</a>
+      </div>
+    </div>
+
+    <div class="hero-image-box">
+      <img src="/uploads/default1.jpg" alt="Fresh meal kit" class="hero-image">
+    </div>
+  </div>
+</div>
+
+<div class="feature-strip">
+  <div class="feature-item">
+    <h3>Fresh Ingredients</h3>
+    <p>High-quality ingredients selected to make everyday cooking easier and more enjoyable.</p>
+  </div>
+
+  <div class="feature-item">
+    <h3>Easy Recipes</h3>
+    <p>Simple meal kits with practical prep steps that work for students, workers, and families.</p>
+  </div>
+
+  <div class="feature-item">
+    <h3>Flexible Choices</h3>
+    <p>Browse different categories and featured options to match your taste and schedule.</p>
+  </div>
+</div>
+
+<div class="content-grid">
+  <section class="info-card">
+    <h3>Why FreshFork?</h3>
+    <ul class="premium-list">
+      <li>Quick and convenient meal planning</li>
+      <li>Balanced meal kit options</li>
+      <li>Clear pricing and serving details</li>
+      <li>Perfect for busy weekdays</li>
+    </ul>
+  </section>
+
+  <section class="info-card highlight-card">
+    <h3>Cook Smarter</h3>
+    <p>
+      FreshFork is built for people who want delicious meals without the stress of planning,
+      shopping, and organizing every ingredient from scratch.
+    </p>
+    <p>
+      Browse our menu, choose your favorite kits, and enjoy a smoother cooking experience.
+    </p>
+  </section>
+</div>
+
+<h2 class="section-title">Featured Meal Kits</h2>
+
+<div class="grid">
+  <% if (!featured || featured.length === 0) { %>
+    <div class="empty-state">
+      <h3>No featured meal kits available yet</h3>
+      <p>Load sample meal kits or add new ones to show content here.</p>
+      <a href="/mealkits" class="btn">View Menu</a>
+    </div>
+  <% } else { %>
+    <% featured.forEach(mealkit => { %>
+      <%- include("../partials/mealkit-card", { mealkit, user: user }) %>
+    <% }) %>
+  <% } %>
+</div>
+
+<div class="bottom-banner">
+  <div>
+    <p class="eyebrow">Ready to get started?</p>
+    <h3>Sign up today and explore your next favorite meal.</h3>
+  </div>
+  <div class="inline-actions">
+    <a href="/sign-up" class="btn">Create Account</a>
+    <a href="/log-in" class="btn secondary-btn">Login</a>
+  </div>
+</div>

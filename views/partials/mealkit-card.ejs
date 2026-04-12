@@ -1,0 +1,17 @@
+<div class="card">
+  <img src="<%= mealkit.imageUrl %>" alt="<%= mealkit.title %>" class="card-img">
+
+  <h3><%= mealkit.title %></h3>
+  <p><strong>Includes:</strong> <%= mealkit.includes %></p>
+  <p><%= mealkit.description %></p>
+  <p><strong>Category:</strong> <%= mealkit.category %></p>
+  <p><strong>Price:</strong> $<%= Number(mealkit.price).toFixed(2) %></p>
+  <p><strong>Cooking Time:</strong> <%= mealkit.cookingTime %> mins</p>
+  <p><strong>Servings:</strong> <%= mealkit.servings %></p>
+
+  <% if (user && user.role === "customer") { %>
+    <form method="post" action="/cart/add/<%= mealkit._id %>">
+      <button type="submit">Buy Now</button>
+    </form>
+  <% } %>
+</div>

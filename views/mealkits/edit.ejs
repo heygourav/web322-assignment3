@@ -1,0 +1,37 @@
+<h2>Edit Meal Kit</h2>
+
+<form method="post" action="/mealkits/edit/<%= mealkit._id %>" enctype="multipart/form-data">
+  <label>Title</label>
+  <input type="text" name="title" value="<%= mealkit.title %>">
+
+  <label>Includes</label>
+  <input type="text" name="includes" value="<%= mealkit.includes %>">
+
+  <label>Description</label>
+  <textarea name="description"><%= mealkit.description %></textarea>
+
+  <label>Category</label>
+  <input type="text" name="category" value="<%= mealkit.category %>">
+
+  <label>Price</label>
+  <input type="number" name="price" step="0.01" min="0.01" value="<%= mealkit.price %>">
+
+  <label>Cooking Time</label>
+  <input type="number" name="cookingTime" min="1" step="1" value="<%= mealkit.cookingTime %>">
+
+  <label>Servings</label>
+  <input type="number" name="servings" min="1" step="1" value="<%= mealkit.servings %>">
+
+  <p>Current Image:</p>
+  <img src="<%= mealkit.imageUrl %>" alt="<%= mealkit.title %>" class="thumb">
+
+  <label>Replace Image</label>
+  <input type="file" name="imageUrl">
+
+  <label>
+    <input type="checkbox" name="featuredMealKit" <%= mealkit.featuredMealKit ? "checked" : "" %>>
+    Featured Meal Kit
+  </label>
+
+  <button type="submit">Update Meal Kit</button>
+</form>

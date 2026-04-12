@@ -1,0 +1,16 @@
+<nav class="site-nav">
+  <a href="/">Home</a>
+  <a href="/mealkits">On the Menu</a>
+
+  <% if (!user) { %>
+    <a href="/sign-up">Register</a>
+    <a href="/log-in">Login</a>
+  <% } else { %>
+    <% if (user.role === "customer") { %>
+      <a href="/cart"><%= user.firstName %></a>
+    <% } else { %>
+      <a href="/mealkits/list"><%= user.firstName %></a>
+    <% } %>
+    <a href="/logout">Logout</a>
+  <% } %>
+</nav>

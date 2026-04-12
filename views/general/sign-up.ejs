@@ -1,0 +1,27 @@
+<h2>Register</h2>
+<p>Create your FreshFork account to start exploring meal kits.</p>
+<p>Password must be 8-12 characters and include uppercase, lowercase, number, and symbol.</p>
+
+<% if (errors.length > 0) { %>
+  <div class="error-box">
+    <% errors.forEach(error => { %>
+      <p><%= error %></p>
+    <% }) %>
+  </div>
+<% } %>
+
+<form method="post" action="/sign-up">
+  <label>First Name</label>
+  <input type="text" name="firstName" value="<%= formData.firstName || '' %>">
+
+  <label>Last Name</label>
+  <input type="text" name="lastName" value="<%= formData.lastName || '' %>">
+
+  <label>Email</label>
+  <input type="text" name="email" value="<%= formData.email || '' %>">
+
+  <label>Password</label>
+  <input type="password" name="password">
+
+  <button type="submit">Create Account</button>
+</form>

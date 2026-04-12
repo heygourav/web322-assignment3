@@ -1,0 +1,33 @@
+<h2>Login</h2>
+<p>Sign in to continue shopping or manage meal kits.</p>
+
+<% if (errors.length > 0) { %>
+  <div class="error-box">
+    <% errors.forEach(error => { %>
+      <p><%= error %></p>
+    <% }) %>
+  </div>
+<% } %>
+
+<form method="post" action="/log-in">
+  <label>Email</label>
+  <input type="text" name="email" value="<%= formData.email || '' %>">
+
+  <label>Password</label>
+  <input type="password" name="password">
+
+  <label>Role</label>
+  <div class="role-options">
+    <label>
+      <input type="radio" name="role" value="customer" <%= formData.role === "customer" ? "checked" : "" %>>
+      Customer
+    </label>
+
+    <label>
+      <input type="radio" name="role" value="clerk" <%= formData.role === "clerk" ? "checked" : "" %>>
+      Data Clerk
+    </label>
+  </div>
+
+  <button type="submit">Login</button>
+</form>

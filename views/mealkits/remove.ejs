@@ -1,0 +1,11 @@
+<h2>Remove Meal Kit</h2>
+
+<p>Are you sure you want to remove <strong><%= mealkit.title %></strong>?</p>
+
+<img src="<%= mealkit.imageUrl %>" alt="<%= mealkit.title %>" class="thumb">
+
+<form method="post" action="/mealkits/remove/<%= mealkit._id %>">
+  <button type="submit">Yes, Delete</button>
+</form>
+
+<p><a href="/mealkits/list">Cancel</a></p>

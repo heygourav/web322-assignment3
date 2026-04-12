@@ -1,0 +1,23 @@
+<h2>Meal Kits List</h2>
+
+<div class="inline-actions" style="margin-bottom: 20px;">
+  <a href="/mealkits/add" class="btn">Add Meal Kit</a>
+  <a href="/load-data/mealkits" class="btn">Load Sample Meal Kits</a>
+</div>
+
+<% if (mealkits.length === 0) { %>
+  <p>No meal kits found.</p>
+<% } %>
+
+<% mealkits.forEach(mealkit => { %>
+  <div class="list-row">
+    <div>
+      <strong><%= mealkit.title %></strong><br>
+      <span><%= mealkit.category %> | $<%= Number(mealkit.price).toFixed(2) %></span>
+    </div>
+    <div>
+      <a href="/mealkits/edit/<%= mealkit._id %>">Edit</a>
+      <a href="/mealkits/remove/<%= mealkit._id %>">Delete</a>
+    </div>
+  </div>
+<% }) %>

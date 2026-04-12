@@ -1,0 +1,16 @@
+<h2>On the Menu</h2>
+
+<% const categories = Object.keys(groupedMealKits || {}); %>
+
+<% if (categories.length === 0) { %>
+  <p>No meal kits available.</p>
+<% } %>
+
+<% categories.forEach(category => { %>
+  <h3 class="section-title"><%= category %></h3>
+  <div class="grid">
+    <% groupedMealKits[category].forEach(mealkit => { %>
+      <%- include("../partials/mealkit-card", { mealkit, user: user }) %>
+    <% }) %>
+  </div>
+<% }) %>

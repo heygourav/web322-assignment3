@@ -86,6 +86,4 @@ app.use((req, res) => {
   });
 });
 
-app.listen(HTTP_PORT, () => {
-  console.log(`Server running on port ${HTTP_PORT}`);
-});
+module.exports = app;

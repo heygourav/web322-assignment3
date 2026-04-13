@@ -1,41 +1,35 @@
-const formData = require("form-data");
-const Mailgun = require("mailgun.js");
+const nodemailer = require("nodemailer");
 
-let mg = null;
+let transporter = null;
 
-if (
-  process.env.MAILGUN_API_KEY &&
-  process.env.MAILGUN_DOMAIN &&
-  process.env.MAILGUN_API_KEY !== "test" &&
-  process.env.MAILGUN_DOMAIN !== "test"
-) {
-  const mailgun = new Mailgun(formData);
-  mg = mailgun.client({
-    username: "api",
-    key: process.env.MAILGUN_API_KEY
+if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+  transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASS
+    }
   });
 }
 
 async function sendOrderEmail(to, subject, html) {
   try {
-    if (!mg) {
-      console.log("Mock order email sent to:", to);
-      console.log("Subject:", subject);
-      console.log("HTML:", html);
+    if (!transporter) {
+      console.log("Mock email (not actually sent)");
+      console.log(to, subject);
       return;
     }
 
-    await mg.messages.create(process.env.MAILGUN_DOMAIN, {
-      from: `FreshFork <mailgun@${process.env.MAILGUN_DOMAIN}>`,
-      to: [to],
+    await transporter.sendMail({
+      from: `"FreshFork" <${process.env.EMAIL_USER}>`,
+      to,
       subject,
       html
     });
 
-    console.log("Order email sent successfully.");
+    console.log("✅ Email sent to:", to);
   } catch (err) {
-    console.log("Order email error:", err.message);
-    throw err;
+    console.log("❌ Email error:", err.message);
   }
 }
 

@@ -23,7 +23,7 @@ const mealkitsController = require("./controllers/mealkitsController");
 const loadDataController = require("./controllers/loadDataController");
 
 const app = express();
-const HTTP_PORT = 8080;
+const HTTP_PORT = process.env.PORT || 8080;
 
 mongoose.connect(process.env.MONGO_CONNECTION_STRING)
   .then(() => console.log("MongoDB connected"))
@@ -36,10 +36,18 @@ app.use(expressLayouts);
 app.use(express.static(path.join(__dirname, "public")));
 app.use(bodyParser.urlencoded({ extended: true }));
 
+app.set("trust proxy", 1);
+
 app.use(session({
   secret: process.env.SESSION_SECRET || "web322secret",
   resave: false,
-  saveUninitialized: false
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    secure: true,
+    sameSite: "lax",
+    maxAge: 1000 * 60 * 60 * 24
+  }
 }));
 
 app.use((req, res, next) => {

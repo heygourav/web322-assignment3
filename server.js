@@ -1,20 +1,12 @@
 /*********************************************************************************
 * WEB322 – Assignment Project
-* I declare that this assignment is my own work in accordance with Seneca Academic Policy.
-* No part of this assignment has been copied manually or electronically from any other source
-* (including web sites) or distributed to other students.
-*
-* Name: Your Name
-* Student ID: Your Student ID
-* Date: April 9, 2026
-*
 *********************************************************************************/
 
 const express = require("express");
 const path = require("path");
 const bodyParser = require("body-parser");
 const session = require("express-session");
-const MongoStore = require("connect-mongo");
+const MongoStore = require("connect-mongo"); // ✅ ONLY ONCE
 const expressLayouts = require("express-ejs-layouts");
 const mongoose = require("mongoose");
 require("dotenv").config();
@@ -26,19 +18,24 @@ const loadDataController = require("./controllers/loadDataController");
 const app = express();
 const HTTP_PORT = process.env.PORT || 8080;
 
+// ✅ MongoDB Connection
 mongoose.connect(process.env.MONGO_CONNECTION_STRING)
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.log("MongoDB Error:", err));
 
+// ✅ View Engine
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(expressLayouts);
 
+// ✅ Middleware
 app.use(express.static(path.join(__dirname, "public")));
 app.use(bodyParser.urlencoded({ extended: true }));
 
+// ✅ VERY IMPORTANT for Vercel
 app.set("trust proxy", 1);
 
+// ✅ Session with MongoDB (Vercel compatible)
 app.use(session({
   secret: process.env.SESSION_SECRET || "web322secret",
   resave: false,
@@ -48,22 +45,23 @@ app.use(session({
     collectionName: "sessions"
   }),
   cookie: {
-    httpOnly: true,
-    secure: true,
-    sameSite: "lax",
-    maxAge: 1000 * 60 * 60 * 24
+    secure: true,        // required for Vercel (https)
+    maxAge: 1000 * 60 * 60 * 24 // 1 day
   }
 }));
 
+// ✅ Make user available in views
 app.use((req, res, next) => {
   res.locals.user = req.session.user || null;
   next();
 });
 
+// ✅ Routes
 app.use("/", generalController);
 app.use("/mealkits", mealkitsController);
 app.use("/load-data", loadDataController);
 
+// ✅ 404 Page
 app.use((req, res) => {
   res.status(404).render("general/error", {
     statusCode: 404,
@@ -71,4 +69,7 @@ app.use((req, res) => {
   });
 });
 
-module.exports = app;
+// ✅ Start server
+app.listen(HTTP_PORT, () => {
+  console.log(`Server running on port ${HTTP_PORT}`);
+});

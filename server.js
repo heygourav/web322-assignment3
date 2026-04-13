@@ -14,6 +14,7 @@ const express = require("express");
 const path = require("path");
 const bodyParser = require("body-parser");
 const session = require("express-session");
+const MongoStore = require("connect-mongo");
 const expressLayouts = require("express-ejs-layouts");
 const mongoose = require("mongoose");
 require("dotenv").config();
@@ -42,6 +43,10 @@ app.use(session({
   secret: process.env.SESSION_SECRET || "web322secret",
   resave: false,
   saveUninitialized: false,
+  store: MongoStore.create({
+    mongoUrl: process.env.MONGO_CONNECTION_STRING,
+    collectionName: "sessions"
+  }),
   cookie: {
     httpOnly: true,
     secure: true,

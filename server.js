@@ -39,10 +39,25 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 app.set("trust proxy", 1);
 
+const MongoStore = require("connect-mongo");
+
+app.set("trust proxy", 1);
+
 app.use(session({
   secret: process.env.SESSION_SECRET || "web322secret",
   resave: false,
   saveUninitialized: false,
+  store: MongoStore.create({
+    mongoUrl: process.env.MONGO_CONNECTION_STRING,
+    collectionName: "sessions"
+  }),
+  cookie: {
+    httpOnly: true,
+    secure: true,
+    sameSite: "lax",
+    maxAge: 1000 * 60 * 60 * 24
+  }
+}));
   store: MongoStore.create({
     mongoUrl: process.env.MONGO_CONNECTION_STRING,
     collectionName: "sessions"
